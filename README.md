@@ -24,6 +24,7 @@ These are usually hard to get working on a PC with macOS. Here they work:
 
 | Feature | Status | Notes |
 |---|---|---|
+| **iMessage and iCloud** | ✅ Work | With your own serial numbers |
 | **AirDrop** | ✅ Works | Send and receive, on the built-in **Intel** Wi-Fi card |
 | **Spatial Audio** | ✅ Works | With AirPods Pro |
 | **Live Text** | ✅ Works | With our own driver LiveTextFix |
