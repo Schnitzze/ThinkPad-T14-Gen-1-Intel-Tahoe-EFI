@@ -1,0 +1,27 @@
+--- a/kern_start.cpp
++++ b/kern_start.cpp
+@@ -244,6 +244,12 @@
+     FunctionCast(patchedShutdownNotification, originalShutdownNotification)(howto, stage);
+ }
+ 
++static bool isSharedCacheFile(vnode_t vnode) {
++    char path[PATH_MAX] {};
++    int length = sizeof(path);
++    return vn_getpath(vnode, path, &length) == 0 && strstr(path, "/dyld_shared_cache_") != nullptr;
++}
++
+ static void patchedCsValidatePage(vnode_t vnode, memory_object_t pager, memory_object_offset_t pageOffset,
+                                   const void *data, int *validated, int *tainted, int *nx) {
+     uint64_t before = data != nullptr ? pageHash(data) : 0;
+@@ -254,6 +260,11 @@
+     if (data == nullptr || vnode == nullptr || pageHash(data) == before)
+         return;
+ 
++    // Local change (issue described in upstream PR #1): only the dyld shared cache is wired. Wiring a patched
++    // program such as /usr/sbin/bluetoothd can get it killed for an invalid page.
++    if (!isSharedCacheFile(vnode))
++        return;
++
+     // Wiring blocks and takes VM locks, so it cannot run inside the fault.
+     if (noteChunk(vnode, pageOffset & ~(compressionChunk - 1)))
+         thread_call_enter(wireCall);

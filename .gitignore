@@ -1,0 +1,10 @@
+# made by scripts/prepare-efi.py, not ours to re-upload
+EFI/OC/Resources/
+EFI/OC/Kexts/CASyncFix.kext/
+EFI/OC/Kexts/USBToolBox.kext/
+EFI/OC/Kexts/SimpleHDA.kext/
+EFI/OC/Kexts/ECEnabler.kext/
+EFI/OC/Kexts/SharedCacheWire.kext/
+.DS_Store
+._*
+downloads/
