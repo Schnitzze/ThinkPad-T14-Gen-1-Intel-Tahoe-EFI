@@ -1,4 +1,4 @@
-# T14 Gen 1 Intel Hackintosh (macOS Tahoe)
+# ThinkPad T14 Gen 1 Intel: macOS Tahoe EFI
 
 OpenCore EFI, tutorial and small fixes for a Lenovo ThinkPad T14 Gen 1 with macOS Tahoe **26.7.5 (25G450)**. System Integrity Protection and FileVault stay on.
 
@@ -19,24 +19,50 @@ OpenCore EFI, tutorial and small fixes for a Lenovo ThinkPad T14 Gen 1 with macO
 
 ## What works
 
-| Works | Notes |
+### The hard ones
+These are usually hard to get working on a PC with macOS. Here they work:
+
+| Feature | Status | Notes |
+|---|---|---|
+| **AirDrop** | ✅ Works | Send and receive, on the built-in **Intel** Wi-Fi card |
+| **Spatial Audio** | ✅ Works | With AirPods Pro |
+| **Live Text** | ✅ Works | With our own driver LiveTextFix |
+| **Apple Music and hardware video together** | ✅ Works | Lossless too |
+| **Internal microphone** | ✅ Works | With TGLDmic |
+| **Fingerprint reader** | ✅ Works | With the free app [RidgeKey](https://github.com/labrouss/RidgeKey). It can miss a finger sometimes. [How to turn it on](TUTORIAL.md#fingerprint-reader) |
+| **iPhone Mirroring** | ✅ Works | Over Wi-Fi with the app Mirrorcord, not Apple's own app |
+| **System Integrity Protection and FileVault** | ✅ Work | Both stay fully on |
+
+### Everything else
+
+| Part | Status | Notes |
+|---|---|---|
+| Graphics | ✅ Works | Full acceleration with Metal, hardware video decoding |
+| Built-in screen and brightness | ✅ Works | |
+| Video output | ✅ Works | External monitors, also two at the same time |
+| Docks | ✅ Work | Monitors, USB and Ethernet. Plugging in while macOS runs works too |
+| Thunderbolt 3 port | ✅ Works | Used with a dock. Can be switched off to save battery, [see below](#switched-off-to-save-battery) |
+| Wi-Fi | ✅ Works | Wi-Fi 6, about 2 ms to the router |
+| Bluetooth | ✅ Works | AirPods, headsets, no sound dropouts |
+| Ethernet | ✅ Works | |
+| Speakers | ✅ Work | |
+| Camera | ✅ Works | |
+| Keyboard and trackpad | ✅ Work | |
+| USB ports | ✅ Work | |
+| SD card reader | ✅ Works | Can be switched off, [see below](#switched-off-to-save-battery) |
+| Sleep and wake | ✅ Works | Also by closing and opening the lid |
+| Battery | ✅ Works | About 5.6 to 7.3 W in light use, about 10 W with full-screen video. Measured with Thunderbolt off |
+
+### Switched off to save battery
+These work, but we keep them off on our laptop because we do not need them. You can switch them on in the BIOS at any time (press F1 at startup):
+
+| Part | To use it |
 |---|---|
-| Graphics acceleration, brightness | Hardware video decoding, Apple Music plays |
-| Wi-Fi | About 2 ms to the router |
-| AirDrop | Both directions, tested with an iPhone |
-| Bluetooth sound | AirPods Pro with Spatial Audio, other headsets |
-| Internal microphone, speakers | |
-| Sleep and wake | |
-| Live Text | Needs the included LiveTextFix |
-| Dock with two monitors | |
-| Battery | About 5.6 to 7.3 W in light use (one-minute measurement), about 10 W with full-screen video |
+| Thunderbolt | Config > Thunderbolt > Thunderbolt BIOS Assist Mode: **Disabled**. Uses about 4 W more |
+| SD card reader | Security > I/O Port Access > Memory Card Slot: **Enabled** |
 
-**Does not work or is off**
-- Fingerprint reader: no driver.
-- Thunderbolt devices: the Thunderbolt chip is switched off to save about 4 W.
-- SD card reader: switched off in the BIOS here, not tested.
-
-**Seen once:** Bluetooth restarted by itself 12 seconds after a wake and recovered on its own.
+### Known issue
+Bluetooth restarted by itself once, 12 seconds after a wake. It came back on its own.
 
 ## Install it
 

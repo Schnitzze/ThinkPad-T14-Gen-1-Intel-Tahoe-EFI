@@ -34,6 +34,8 @@ Thank you to everyone who made these. Each part keeps its own licence; the texts
 These have no licence that allows re-uploading: CASyncFix 0.9.1 (trungkiengrxer), SimpleHDA 1.0.4-alpha (laobamac), USBToolBox 1.2.0 (Dhinak G) and ECEnabler 1.0.6 (averycblack). SharedCacheWire 0.1.1 (trungkiengrxer) is built on your Mac from its source with our small patch. The start menu pictures come from acidanthera/OcBinaryData.
 
 ## Also used
+- [labrouss/RidgeKey](https://github.com/labrouss/RidgeKey) for the fingerprint reader. Not included, install it from the author.
+- Mirrorcord by az-13 for iPhone Mirroring. Not included.
 - [LeonardoNXT/spatial-audio-intel](https://github.com/LeonardoNXT/spatial-audio-intel) found the Spatial Audio setting.
 - [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe) found and fixed the Live Text problem independently.
 - [Baio1977/Lenovo-Thinkpad-T14](https://github.com/Baio1977/Lenovo-Thinkpad-T14) and [Dortania](https://dortania.github.io) for reference.

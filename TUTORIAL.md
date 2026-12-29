@@ -67,7 +67,7 @@ One script does the work. It downloads the missing drivers from their authors, m
 
 ### Windows
 1. Install [Python](https://www.python.org/downloads/windows/).
-2. On the [project page](https://github.com/Schnitzze/T14-Gen-1-Intel-Hackintosh), click **Code > Download ZIP**. Right-click the ZIP > **Extract All**.
+2. On the [project page](https://github.com/Schnitzze/ThinkPad-T14-Gen-1-Intel-Tahoe-EFI), click **Code > Download ZIP**. Right-click the ZIP > **Extract All**.
 3. Open the extracted folder until you see `EFI` and `scripts`. Click the address bar, type `cmd` and press Enter.
 4. Run this with the letter of **your** stick:
 
@@ -82,11 +82,11 @@ py scripts\prepare-efi.py --usb E:
 2. Download the project:
 
 ```bash
-git clone https://github.com/Schnitzze/T14-Gen-1-Intel-Hackintosh.git
+git clone https://github.com/Schnitzze/ThinkPad-T14-Gen-1-Intel-Tahoe-EFI.git
 ```
 
 ```bash
-cd T14-Gen-1-Intel-Hackintosh
+cd ThinkPad-T14-Gen-1-Intel-Tahoe-EFI
 ```
 
 3. Run this with the place of **your** stick:
@@ -124,9 +124,9 @@ Turn the T14 on and press **F1**. Names can differ a little between BIOS version
 |---|---|
 | Security > Secure Boot | **Off** |
 | Startup > UEFI/Legacy Boot | **UEFI Only** |
-| Config > Thunderbolt > Thunderbolt BIOS Assist Mode | **Enabled**. Saves about 4 W, but Thunderbolt devices stop working |
-| Security > I/O Port Access > Memory Card Slot | Off (optional) |
-| Security > I/O Port Access > Fingerprint Reader | Off (optional, there is no macOS driver) |
+| Config > Thunderbolt > Thunderbolt BIOS Assist Mode | **Disabled** to use Thunderbolt, or **Enabled** to save about 4 W of battery |
+| Security > I/O Port Access > Memory Card Slot | **Enabled** to use the SD card reader |
+| Security > I/O Port Access > Fingerprint Reader | **Enabled** to use the fingerprint reader |
 
 Press **F10** to save.
 
@@ -154,11 +154,11 @@ xcode-select --install
 2. Download the project on the T14:
 
 ```bash
-git clone https://github.com/Schnitzze/T14-Gen-1-Intel-Hackintosh.git
+git clone https://github.com/Schnitzze/ThinkPad-T14-Gen-1-Intel-Tahoe-EFI.git
 ```
 
 ```bash
-cd T14-Gen-1-Intel-Hackintosh
+cd ThinkPad-T14-Gen-1-Intel-Tahoe-EFI
 ```
 
 3. With the stick plugged in, run:
@@ -226,6 +226,16 @@ Run these commands in the project folder on the T14.
 
 Restart. You are done.
 
+### Fingerprint reader
+Optional. The reader needs the free app **RidgeKey**:
+
+1. Check that the fingerprint reader is **Enabled** in the BIOS (step 4).
+2. Install RidgeKey from [labrouss/RidgeKey](https://github.com/labrouss/RidgeKey) and follow its guide.
+3. Open RidgeKey > **Fingerprints** > **Enroll** and add your finger.
+4. If the lock screen stays locked, allow **RidgeKey Agent** in System Settings > Privacy & Security > Accessibility.
+
+RidgeKey can store your Mac password to unlock the lock screen. Read its security notes first. If it does not see your finger, type your password as usual.
+
 ## 9. macOS updates
 Several fixes depend on the macOS version. Turn automatic updates off: System Settings > General > Software Update > (i) > **Install macOS updates: off**.
 
@@ -248,6 +258,7 @@ Before you install an update:
 | Bluetooth keeps crashing | Add `-scwoff` to `boot-args` |
 | Wi-Fi does not work | Use the official ForbiddenItlwm build and remove `-itlawdlondemand` from `boot-args` |
 | Wi-Fi is slow right after AirDrop | One AirDrop connection can stay open for about 5 minutes. It ends by itself |
-| A Thunderbolt device is missing | Set Thunderbolt BIOS Assist Mode to Disabled |
+| A Thunderbolt device or dock is missing | Set Thunderbolt BIOS Assist Mode to **Disabled** |
+| The SD card does not show up | Set Memory Card Slot to **Enabled** in the BIOS |
 
 General help: [Dortania's OpenCore guide](https://dortania.github.io/OpenCore-Install-Guide/).
