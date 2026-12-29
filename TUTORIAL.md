@@ -124,7 +124,7 @@ Turn the T14 on and press **F1**. Names can differ a little between BIOS version
 |---|---|
 | Security > Secure Boot | **Off** |
 | Startup > UEFI/Legacy Boot | **UEFI Only** |
-| Config > Thunderbolt > Thunderbolt BIOS Assist Mode | **Disabled** to use Thunderbolt, or **Enabled** to save about 4 W of battery |
+| Config > Thunderbolt > Thunderbolt BIOS Assist Mode | **Enabled**. Saves about 4 W of battery, and the port still works with our driver TBPowerSwitch |
 | Security > I/O Port Access > Memory Card Slot | **Enabled** to use the SD card reader |
 | Security > I/O Port Access > Fingerprint Reader | **Enabled** to use the fingerprint reader |
 
@@ -258,7 +258,8 @@ Before you install an update:
 | Bluetooth keeps crashing | Add `-scwoff` to `boot-args` |
 | Wi-Fi does not work | Use the official ForbiddenItlwm build and remove `-itlawdlondemand` from `boot-args` |
 | Wi-Fi is slow right after AirDrop | One AirDrop connection can stay open for about 5 minutes. It ends by itself |
-| A Thunderbolt device or dock is missing | Set Thunderbolt BIOS Assist Mode to **Disabled** |
+| Something in the ⚡ port is missing | Unplug it, wait 10 seconds and plug it in again. If it stays missing, set Thunderbolt BIOS Assist Mode to **Disabled**. This uses about 4 W more |
+| You want to see what the ⚡ port is doing | Run `sysctl -n debug.tbps_state debug.tbps_log` in Terminal |
 | The SD card does not show up | Set Memory Card Slot to **Enabled** in the BIOS |
 
 General help: [Dortania's OpenCore guide](https://dortania.github.io/OpenCore-Install-Guide/).

@@ -28,6 +28,7 @@ Thank you to everyone who made these. Each part keeps its own licence; the texts
 | TGLDmic | 0.5.0 | BSD-3-Clause, Intel firmware | [labrouss/TGLDmic](https://github.com/labrouss/TGLDmic) |
 | MusicGVA | 1.0.1 | MIT | isaacmateosv, source in [src/MusicGVA](../src/MusicGVA) |
 | LiveTextFix | 1.0.0 | MIT | source in [src/LiveTextFix](../src/LiveTextFix) |
+| TBPowerSwitch | 1.0.7 | MIT | source in [src/TBPowerSwitch](../src/TBPowerSwitch) |
 
 ## Downloaded by the scripts from the authors
 

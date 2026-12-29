@@ -32,6 +32,7 @@ These are usually hard to get working on a PC with macOS. Here they work:
 | **Apple Music and hardware video together** | ✅ Works | Lossless too |
 | **Internal microphone** | ✅ Works | With TGLDmic |
 | **Fingerprint reader** | ✅ Works | With the free app [RidgeKey](https://github.com/labrouss/RidgeKey). It can miss a finger sometimes. [How to turn it on](TUTORIAL.md#fingerprint-reader) |
+| **Thunderbolt port that saves battery** | ✅ Works | With our own driver TBPowerSwitch. The chip is off while the port is empty and wakes up when you plug something in. [Details](#thunderbolt-port) |
 | **iPhone Mirroring** | ✅ Works | Over Wi-Fi with the app Mirrorcord, not Apple's own app |
 | **System Integrity Protection and FileVault** | ✅ Work | Both stay fully on |
 
@@ -43,7 +44,7 @@ These are usually hard to get working on a PC with macOS. Here they work:
 | Built-in screen and brightness | ✅ Works | |
 | Video output | ✅ Works | External monitors, also two at the same time |
 | Docks | ✅ Work | Monitors, USB and Ethernet. Plugging in while macOS runs works too |
-| Thunderbolt 3 port | ✅ Works | Used with a dock. Can be switched off to save battery, [see below](#switched-off-to-save-battery) |
+| Thunderbolt 3 port | ✅ Works | USB sticks appear by themselves within seconds. [Details](#thunderbolt-port) |
 | Wi-Fi | ✅ Works | Wi-Fi 6, about 2 ms to the router |
 | Bluetooth | ✅ Works | AirPods, headsets, no sound dropouts |
 | Ethernet | ✅ Works | |
@@ -53,14 +54,25 @@ These are usually hard to get working on a PC with macOS. Here they work:
 | USB ports | ✅ Work | |
 | SD card reader | ✅ Works | Can be switched off, [see below](#switched-off-to-save-battery) |
 | Sleep and wake | ✅ Works | Also by closing and opening the lid |
-| Battery | ✅ Works | About 5.6 to 7.3 W in light use, about 10 W with full-screen video. Measured with Thunderbolt off |
+| Battery | ✅ Works | About 5.6 to 7.3 W in light use, about 10 W with full-screen video. Measured with the Thunderbolt port empty |
+
+### Thunderbolt port
+The Thunderbolt chip uses about 4 W even when nothing is plugged in. With **Thunderbolt BIOS Assist Mode: Enabled** the laptop keeps the chip off while the port is empty, but macOS then never notices when you plug something in. [TBPowerSwitch](src/TBPowerSwitch) fixes that: it notices the plug, wakes the chip up for macOS, and clears it away when you unplug.
+
+| Tested | Result |
+|---|---|
+| USB stick in the ⚡ port | ✅ Appears by itself, also after unplugging and plugging in again |
+| Battery with the port empty | ✅ About 7 W with the screen on, the same as without the driver |
+| Sleep and wake with the port empty | ✅ Works |
+| Dock | Worked in this BIOS mode before the driver existed. Not tested again with it yet |
+| Sleep with something in the ⚡ port | Not tested yet |
+| Devices that need real Thunderbolt, such as external graphics | Not tested. Set Assist Mode to **Disabled** for them. The driver then does nothing and the chip stays on |
 
 ### Switched off to save battery
-These work, but we keep them off on our laptop because we do not need them. You can switch them on in the BIOS at any time (press F1 at startup):
+This works, but we keep it off on our laptop because we do not need it. You can switch it on in the BIOS at any time (press F1 at startup):
 
 | Part | To use it |
 |---|---|
-| Thunderbolt | Config > Thunderbolt > Thunderbolt BIOS Assist Mode: **Disabled**. Uses about 4 W more |
 | SD card reader | Security > I/O Port Access > Memory Card Slot: **Enabled** |
 
 ### Known issue
@@ -104,6 +116,7 @@ Do not copy the `EFI` folder by itself. It is not complete until `scripts/prepar
 |---|---|---|
 | [LiveTextFix](src/LiveTextFix) | macOS 26.7.5 fails to compile Live Text on this graphics chip, again and again. 598 of 598 compiles work with it | `-ltfoff` |
 | [SharedCacheWire patch](src/SharedCacheWire) | Limits [SharedCacheWire](https://github.com/trungkiengrxer/SharedCacheWire) to Apple's shared cache, because it could make Bluetooth crash in a loop | `-scwoff` |
+| [TBPowerSwitch](src/TBPowerSwitch) | Makes the Thunderbolt port work while the BIOS keeps its chip off to save battery. Needs `SSDT-TBSWITCH.aml` and Thunderbolt BIOS Assist Mode **Enabled**. Only for this laptop model | `tbpsauto=0` |
 | ForbiddenItlwm build | 0.8.0-alpha.2 plus [pull request 208](https://github.com/retropineaple/ForbiddenItlwm/pull/208). The official version ignores `-itlawdlondemand` until that is merged | remove the argument |
 
 More: [what was tried and left out](docs/PROJECTS.md) and [credits, versions and licences](docs/CREDITS.md).
