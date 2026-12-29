@@ -26,6 +26,7 @@ These are usually hard to get working on a PC with macOS. Here they work:
 |---|---|---|
 | **iMessage and iCloud** | ✅ Work | With your own serial numbers |
 | **AirDrop** | ✅ Works | Send and receive, on the built-in **Intel** Wi-Fi card |
+| **Continuity** | ✅ Works | With an iPhone. Instant Hotspot is not set up |
 | **Spatial Audio** | ✅ Works | With AirPods Pro |
 | **Live Text** | ✅ Works | With our own driver LiveTextFix |
 | **Apple Music and hardware video together** | ✅ Works | Lossless too |
